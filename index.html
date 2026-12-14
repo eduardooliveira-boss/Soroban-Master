@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Soroban Master — Simulador & Treinador de Ábaco Japonês</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="app-wrapper">
+        <!-- Cabeçalho Global -->
+        <header class="topbar">
+            <div class="brand">
+                <div class="brand-icon" aria-hidden="true">
+                    <span></span><span></span>
+                </div>
+                <div>
+                    <h1>Soroban Master</h1>
+                    <p class="subtitle">Treinador & Simulador de Ábaco Japonês</p>
+                </div>
+            </div>
+            <div class="topbar-actions">
+                <button id="btn-sound" class="icon-btn" title="Alternar som de madeira" aria-label="Alternar som">
+                    🔊
+                </button>
+                <button id="btn-home-nav" class="icon-btn hidden" title="Voltar ao Menu" aria-label="Menu Inicial">
+                    🏠
+                </button>
+            </div>
+        </header>
+
+        <!-- TELA 1: MENU INICIAL -->
+        <main id="screen-menu" class="screen active">
+            <section class="card hero-card">
+                <h2>Domine o Cálculo Mental Japonês</h2>
+                <p>Pratique com física autêntica de contas bicônicas, feedback sonoro em madeira e progressão pedagógica.</p>
+                <div class="stats-pill">
+                    <span>XP Acumulado: <strong id="menu-xp">0</strong></span>
+                    <span class="divider">•</span>
+                    <span>Estrelas: <strong id="menu-stars">0 ⭐</strong></span>
+                </div>
+            </section>
+
+            <section class="config-grid">
+                <div class="card">
+                    <label class="section-label">1. Modo de Uso</label>
+                    <div class="btn-group-vertical" id="mode-selector">
+                        <button type="button" class="option-btn active" data-mode="treino">
+                            <span class="opt-title">🎯 Modo Treino (10 Desafios)</span>
+                            <span class="opt-desc">Resolva operações cronometradas e gere relatório</span>
+                        </button>
+                        <button type="button" class="option-btn" data-mode="livre">
+                            <span class="opt-title">🧘 Modo Livre (Sandbox)</span>
+                            <span class="opt-desc">Explore o Soroban livremente sem cronômetro</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="card" id="training-options">
+                    <label class="section-label">2. Nível Pedagógico</label>
+                    <div class="btn-group-3" id="difficulty-selector">
+                        <button type="button" class="chip-btn active" data-diff="direto">
+                            <strong>Direto</strong>
+                            <span>Sem trocas</span>
+                        </button>
+                        <button type="button" class="chip-btn" data-diff="amigos5">
+                            <strong>Amigos do 5</strong>
+                            <span>Uso do 5</span>
+                        </button>
+                        <button type="button" class="chip-btn" data-diff="amigos10">
+                            <strong>Amigos do 10</strong>
+                            <span>Vai-um / Empréstimo</span>
+                        </button>
+                    </div>
+
+                    <label class="section-label mt-16">3. Operação</label>
+                    <div class="btn-group-3" id="operation-selector">
+                        <button type="button" class="chip-btn active" data-op="soma">
+                            <strong>➕ Adição</strong>
+                        </button>
+                        <button type="button" class="chip-btn" data-op="subtracao">
+                            <strong>➖ Subtração</strong>
+                        </button>
+                        <button type="button" class="chip-btn" data-op="ambas">
+                            <strong>🔀 Misto</strong>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <button id="btn-start" class="primary-btn">
+                Iniciar Sessão
+            </button>
+        </main>
+
+        <!-- TELA 2: SOROBAN INTERATIVO (TREINO & LIVRE) -->
+        <main id="screen-play" class="screen">
+            <!-- Barra de Status do Treino -->
+            <div id="training-hud" class="hud-bar">
+                <div class="hud-item">
+                    <span class="hud-label">Progresso</span>
+                    <span class="hud-value" id="hud-progress">1 / 10</span>
+                </div>
+                <div class="hud-prompt-box" id="prompt-box">
+                    <span class="hud-label" id="hud-technique-tag">Direto</span>
+                    <div class="prompt-math" id="exercise-prompt">12 + 25 = ?</div>
+                </div>
+                <div class="hud-item align-right">
+                    <span class="hud-label">Tempo</span>
+                    <span class="hud-value mono" id="hud-timer">00:00</span>
+                </div>
+            </div>
+
+            <!-- Visor Digital & Controles de Leitura -->
+            <div class="readout-bar">
+                <div class="readout-display">
+                    <span class="readout-label">Valor no Ábaco:</span>
+                    <span id="soroban-value" class="readout-number">0</span>
+                </div>
+                <div class="readout-controls">
+                    <button id="btn-toggle-display" class="secondary-btn sm" title="Ocultar/Exibir valor numérico para treinar leitura visual">
+                        👁️ Ocultar Visor
+                    </button>
+                    <select id="rod-count-select" class="select-sm" title="Número de hastes">
+                        <option value="7">7 Hastes</option>
+                        <option value="9" selected>9 Hastes</option>
+                        <option value="11">11 Hastes</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Instrumento Soroban Realista -->
+            <div class="soroban-stage">
+                <div id="soroban-frame" class="soroban-frame" role="application" aria-label="Ábaco Japonês Soroban">
+                    <!-- Hastes geradas dinamicamente via JS -->
+                </div>
+            </div>
+
+            <!-- Toast de Feedback -->
+            <div id="feedback-banner" class="feedback-banner" aria-live="polite"></div>
+
+            <!-- Barra de Ações Inferiores -->
+            <div class="action-bar">
+                <button id="btn-reset-soroban" class="secondary-btn">
+                    ↺ Zerar (Espaço)
+                </button>
+                <button id="btn-check-answer" class="primary-btn">
+                    ✓ Confirmar (Enter)
+                </button>
+            </div>
+
+            <p class="hint-text">
+                <strong>Dica:</strong> Toque em qualquer conta para mover o grupo até a barra central, ou deslize verticalmente.
+            </p>
+        </main>
+
+        <!-- TELA 3: RELATÓRIO DE DESEMPENHO -->
+        <main id="screen-report" class="screen">
+            <div class="card report-header">
+                <div class="trophy-badge">🏆</div>
+                <h2>Sessão Concluída!</h2>
+                <p>Resumo detalhado do seu desempenho no Soroban</p>
+            </div>
+
+            <div class="stats-summary-grid">
+                <div class="stat-box">
+                    <span class="stat-title">Nível</span>
+                    <span class="stat-val" id="rep-diff">-</span>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-title">Tempo Total</span>
+                    <span class="stat-val mono" id="rep-time">00:00</span>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-title">Precisão 1ª Tent.</span>
+                    <span class="stat-val" id="rep-accuracy">100%</span>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-title">Pontuação</span>
+                    <span class="stat-val highlight" id="rep-xp">+0 XP</span>
+                </div>
+            </div>
+
+            <div class="card report-list-card">
+                <h3>Histórico de Exercícios</h3>
+                <div id="report-list" class="report-list"></div>
+            </div>
+
+            <div class="action-bar">
+                <button id="btn-download-report" class="secondary-btn">
+                    📥 Baixar Relatório (.txt)
+                </button>
+                <button id="btn-restart" class="primary-btn">
+                    🔄 Novo Treino
+                </button>
+            </div>
+        </main>
+
+        <footer class="footer">
+            Elaborado por <strong>Prof. Eduardo Oliveira</strong> &bull; Soroban Master
+        </footer>
+    </div>
+
+    <script type="module" src="js/app.js"></script>
+</body>
+</html>

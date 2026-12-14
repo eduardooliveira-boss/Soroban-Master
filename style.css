@@ -1,0 +1,731 @@
+:root {
+    --bg-app: #f4f1ea;
+    --bg-card: #ffffff;
+    --text-main: #1f2421;
+    --text-muted: #5c6660;
+    --border-subtle: #e0dad0;
+
+    /* Paleta Madeira Autêntica (Keyaki & Bambu) */
+    --frame-outer: #2b1810;
+    --frame-inner: #4a2c1d;
+    --frame-highlight: #6b422d;
+    --beam-wood: #e8dcc5;
+    --beam-border: #8c7355;
+    --rod-bamboo: linear-gradient(90deg, #b89b72 0%, #e6cfa8 45%, #9c7e54 100%);
+
+    /* Contas Bicônicas */
+    --bead-top: #c97a3e;
+    --bead-mid: #8f4819;
+    --bead-bot: #4d2208;
+    --bead-active-glow: rgba(217, 119, 6, 0.35);
+
+    /* UI Accents */
+    --accent: #b45309;
+    --accent-hover: #92400e;
+    --success: #15803d;
+    --success-bg: #dcfce7;
+    --error: #b91c1c;
+    --error-bg: #fee2e2;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: var(--bg-app);
+    color: var(--text-main);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    user-select: none;
+}
+
+.mono {
+    font-family: 'JetBrains Mono', monospace;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.mt-16 {
+    margin-top: 16px;
+}
+
+.app-wrapper {
+    width: 100%;
+    max-width: 760px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* TOPBAR */
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--border-subtle);
+    margin-bottom: 18px;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.brand-icon {
+    width: 36px;
+    height: 36px;
+    background: var(--frame-outer);
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    position: relative;
+}
+
+.brand-icon::after {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 3px;
+    background: var(--beam-wood);
+    top: 13px;
+}
+
+.brand-icon span {
+    width: 18px;
+    height: 8px;
+    background: var(--bead-top);
+    clip-path: polygon(20% 0%, 80% 0%, 100% 50%, 80% 100%, 20% 100%, 0% 50%);
+}
+
+.brand h1 {
+    font-size: 1.15rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+}
+
+.subtitle {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+}
+
+.topbar-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.icon-btn {
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: 8px;
+    width: 38px;
+    height: 38px;
+    font-size: 1.1rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.15s;
+}
+
+.icon-btn:hover {
+    background: #ebe6dc;
+}
+
+/* SCREENS */
+.screen {
+    display: none;
+    flex-direction: column;
+    gap: 16px;
+    flex: 1;
+}
+
+.screen.active {
+    display: flex;
+}
+
+/* CARDS */
+.card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: 12px;
+    padding: 18px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+}
+
+.hero-card {
+    background: linear-gradient(135deg, #2b1810 0%, #4a2c1d 100%);
+    color: #fdfbf7;
+    border: none;
+}
+
+.hero-card h2 {
+    font-size: 1.25rem;
+    margin-bottom: 6px;
+}
+
+.hero-card p {
+    font-size: 0.88rem;
+    color: #e6d8c8;
+    line-height: 1.45;
+}
+
+.stats-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 14px;
+    background: rgba(255, 255, 255, 0.12);
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 0.82rem;
+}
+
+.section-label {
+    display: block;
+    font-size: 0.82rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--text-muted);
+    margin-bottom: 10px;
+}
+
+.btn-group-vertical {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.option-btn {
+    text-align: left;
+    background: #faf8f5;
+    border: 2px solid var(--border-subtle);
+    border-radius: 10px;
+    padding: 12px 14px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    transition: all 0.15s;
+}
+
+.option-btn.active {
+    border-color: var(--accent);
+    background: #fffbeb;
+}
+
+.opt-title {
+    font-weight: 700;
+    font-size: 0.92rem;
+    color: var(--text-main);
+}
+
+.opt-desc {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+}
+
+.btn-group-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+}
+
+.chip-btn {
+    background: #faf8f5;
+    border: 2px solid var(--border-subtle);
+    border-radius: 10px;
+    padding: 10px 8px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 2px;
+    transition: all 0.15s;
+}
+
+.chip-btn strong {
+    font-size: 0.84rem;
+    color: var(--text-main);
+}
+
+.chip-btn span {
+    font-size: 0.7rem;
+    color: var(--text-muted);
+}
+
+.chip-btn.active {
+    border-color: var(--accent);
+    background: #fffbeb;
+}
+
+/* BOTÕES PRINCIPAIS */
+.primary-btn {
+    background: var(--accent);
+    color: #ffffff;
+    border: none;
+    border-radius: 10px;
+    padding: 14px 20px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.15s, transform 0.08s;
+}
+
+.primary-btn:hover {
+    background: var(--accent-hover);
+}
+
+.primary-btn:active {
+    transform: scale(0.98);
+}
+
+.secondary-btn {
+    background: var(--bg-card);
+    color: var(--text-main);
+    border: 1px solid var(--border-subtle);
+    border-radius: 10px;
+    padding: 12px 16px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.15s;
+}
+
+.secondary-btn:hover {
+    background: #efeae1;
+}
+
+.secondary-btn.sm {
+    padding: 6px 10px;
+    font-size: 0.78rem;
+    border-radius: 6px;
+}
+
+.select-sm {
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: 6px;
+    padding: 5px 8px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--text-main);
+    cursor: pointer;
+}
+
+/* HUD DO JOGO */
+.hud-bar {
+    display: grid;
+    grid-template-columns: 1fr 2fr 1fr;
+    align-items: center;
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: 12px;
+    padding: 12px 16px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.hud-bar.flash-success {
+    border-color: var(--success);
+    box-shadow: 0 0 0 3px var(--success-bg);
+}
+
+.hud-bar.flash-error {
+    border-color: var(--error);
+    box-shadow: 0 0 0 3px var(--error-bg);
+}
+
+.hud-item {
+    display: flex;
+    flex-direction: column;
+}
+
+.hud-item.align-right {
+    text-align: right;
+}
+
+.hud-label {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--text-muted);
+    font-weight: 600;
+}
+
+.hud-value {
+    font-size: 1.05rem;
+    font-weight: 700;
+}
+
+.hud-prompt-box {
+    text-align: center;
+}
+
+.prompt-math {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 1.45rem;
+    font-weight: 700;
+    color: var(--text-main);
+    margin-top: 2px;
+}
+
+/* READOUT BAR */
+.readout-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: 10px;
+    padding: 8px 14px;
+}
+
+.readout-display {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+}
+
+.readout-label {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+}
+
+.readout-number {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--accent);
+    letter-spacing: 0.05em;
+}
+
+.readout-number.masked {
+    filter: blur(6px);
+    user-select: none;
+}
+
+.readout-controls {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+/* =========================================================
+   SOROBAN REALISTA (MOLDURA, HARI, PONTOS DE REFERÊNCIA E CONTAS)
+   ========================================================= */
+.soroban-stage {
+    width: 100%;
+    overflow-x: auto;
+    padding: 4px 0;
+    display: flex;
+    justify-content: center;
+}
+
+.soroban-frame {
+    position: relative;
+    display: inline-flex;
+    background: #1c110b;
+    border: 12px solid var(--frame-outer);
+    border-radius: 10px;
+    box-shadow:
+        inset 0 0 18px rgba(0, 0, 0, 0.85),
+        0 10px 25px rgba(0, 0, 0, 0.18),
+        0 0 0 2px var(--frame-highlight);
+    padding: 0 8px;
+    height: 280px;
+    touch-action: none;
+}
+
+/* Barra horizontal central (Hari) */
+.soroban-beam {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 66px;
+    height: 14px;
+    background: linear-gradient(180deg, #f5ebd6 0%, var(--beam-wood) 60%, #cbb894 100%);
+    border-top: 1px solid #fffdf9;
+    border-bottom: 2px solid var(--beam-border);
+    box-shadow: 0 3px 6px rgba(0, 0, 0, 0.45);
+    z-index: 10;
+    pointer-events: none;
+}
+
+/* Coluna / Haste individual */
+.soroban-column {
+    position: relative;
+    width: 54px;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+}
+
+/* Eixo de bambu vertical */
+.soroban-rod {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 6px;
+    background: var(--rod-bamboo);
+    box-shadow: 1px 0 3px rgba(0, 0, 0, 0.6);
+    z-index: 1;
+    pointer-events: none;
+}
+
+/* Ponto de unidade (Tei-i-ten) na barra central */
+.unit-dot {
+    position: absolute;
+    top: 70px;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #1f140d;
+    box-shadow: 0 1px 0 rgba(255, 255, 255, 0.6);
+    z-index: 12;
+    pointer-events: none;
+}
+
+/* Etiqueta discreta de casa decimal na moldura inferior */
+.place-label {
+    position: absolute;
+    bottom: -11px;
+    font-size: 0.6rem;
+    font-family: 'JetBrains Mono', monospace;
+    color: #cbb894;
+    z-index: 15;
+    pointer-events: none;
+}
+
+/* Conta Bicônica (Formato de Diamante Chanfrado) */
+.bead {
+    position: absolute;
+    width: 46px;
+    height: 28px;
+    left: 4px;
+    z-index: 5;
+    cursor: pointer;
+    transition: top 0.14s cubic-bezier(0.22, 1, 0.36, 1), filter 0.14s;
+    background: linear-gradient(
+        180deg,
+        #e39a5c 0%,
+        var(--bead-top) 35%,
+        var(--bead-mid) 52%,
+        var(--bead-bot) 100%
+    );
+    clip-path: polygon(22% 0%, 78% 0%, 100% 50%, 78% 100%, 22% 100%, 0% 50%);
+    filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.65));
+}
+
+/* Vinco central característico da conta do Soroban */
+.bead::after {
+    content: '';
+    position: absolute;
+    left: 4%;
+    right: 4%;
+    top: 48%;
+    height: 2px;
+    background: rgba(255, 235, 205, 0.35);
+}
+
+.bead.active {
+    filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.75)) brightness(1.08);
+}
+
+/* Posições da Conta Superior (Valor 5):
+   Desativada = encostada no topo (top: 4px)
+   Ativada = encostada na barra central (top: 38px) */
+.bead-heaven {
+    top: 4px;
+}
+.bead-heaven.active {
+    top: 38px;
+}
+
+/* Posições das 4 Contas Inferiores (Valor 1 cada):
+   Barra termina em 66 + 14 = 80px.
+   Altura da conta = 28px.
+   Fundo interno = 256px. */
+.bead-earth-0 { top: 114px; }
+.bead-earth-1 { top: 142px; }
+.bead-earth-2 { top: 170px; }
+.bead-earth-3 { top: 198px; }
+
+.bead-earth-0.active { top: 82px; }
+.bead-earth-1.active { top: 110px; }
+.bead-earth-2.active { top: 138px; }
+.bead-earth-3.active { top: 166px; }
+
+/* FEEDBACK BANNER */
+.feedback-banner {
+    min-height: 26px;
+    text-align: center;
+    font-size: 0.88rem;
+    font-weight: 600;
+    border-radius: 8px;
+    padding: 4px 10px;
+    opacity: 0;
+    transition: opacity 0.2s;
+}
+
+.feedback-banner.show {
+    opacity: 1;
+}
+
+.feedback-banner.success {
+    background: var(--success-bg);
+    color: var(--success);
+}
+
+.feedback-banner.error {
+    background: var(--error-bg);
+    color: var(--error);
+}
+
+/* ACTION BAR */
+.action-bar {
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    gap: 10px;
+}
+
+.hint-text {
+    text-align: center;
+    font-size: 0.76rem;
+    color: var(--text-muted);
+}
+
+/* REPORT SCREEN */
+.report-header {
+    text-align: center;
+}
+
+.trophy-badge {
+    font-size: 2.5rem;
+    margin-bottom: 6px;
+}
+
+.stats-summary-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+}
+
+.stat-box {
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: 10px;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.stat-title {
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    font-weight: 600;
+}
+
+.stat-val {
+    font-size: 1.15rem;
+    font-weight: 700;
+}
+
+.stat-val.highlight {
+    color: var(--accent);
+}
+
+.report-list-card h3 {
+    font-size: 0.92rem;
+    margin-bottom: 10px;
+}
+
+.report-list {
+    max-height: 230px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.report-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 10px;
+    background: #faf8f5;
+    border: 1px solid var(--border-subtle);
+    border-radius: 8px;
+    font-size: 0.82rem;
+}
+
+.badge-ok {
+    color: var(--success);
+    font-weight: 700;
+}
+
+.badge-retry {
+    color: var(--accent);
+    font-weight: 700;
+}
+
+.footer {
+    text-align: center;
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    margin-top: auto;
+    padding-top: 18px;
+}
+
+@media (max-width: 520px) {
+    .soroban-column {
+        width: 42px;
+    }
+    .bead {
+        width: 36px;
+        height: 24px;
+        left: 3px;
+    }
+    .soroban-frame {
+        height: 252px;
+        border-width: 10px;
+    }
+    .soroban-beam {
+        top: 58px;
+        height: 12px;
+    }
+    .unit-dot {
+        top: 61px;
+    }
+    .bead-heaven { top: 4px; }
+    .bead-heaven.active { top: 32px; }
+
+    .bead-earth-0 { top: 100px; }
+    .bead-earth-1 { top: 124px; }
+    .bead-earth-2 { top: 148px; }
+    .bead-earth-3 { top: 172px; }
+
+    .bead-earth-0.active { top: 72px; }
+    .bead-earth-1.active { top: 96px; }
+    .bead-earth-2.active { top: 120px; }
+    .bead-earth-3.active { top: 144px; }
+}
